@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>My Actions 2.0 in Covalent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>#cov-ma {
+    --logo: url(data:image/png;base64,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);
+    --navy-900: #0A1A33; --navy-700: #1A3461;
+    --blue-500: #2E6FD6; --blue-50: #F4F8FE;
+    --ink: #0A1A33; --ink-2: #3D4A60; --ink-3: #6B7689;
+    --line: #E3E8EF; --line-strong: #C9D2E0;
+    --bg: #F7F9FC; --card: #FFFFFF; --success: #1D9E75;
+    --shadow-sm: 0 1px 2px rgba(10,26,51,0.04);
+    --shadow-md: 0 4px 16px rgba(10,26,51,0.06);
+    --shadow-lg: 0 12px 40px rgba(10,26,51,0.08);
+  }
+#cov-ma * { box-sizing: border-box; }
+#cov-ma { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+#cov-ma .page { max-width: 1100px; margin: 0 auto; padding: 64px 32px 96px; }
+#cov-ma a { color: inherit; }
+#cov-ma .intro { text-align: center; margin-bottom: 64px; }
+#cov-ma .logo { aspect-ratio: 600 / 95; height: 29px; width: auto; display: block; margin: 0 auto 48px; background: var(--logo) center / contain no-repeat; }
+#cov-ma .eyebrow-pill { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue-500); background: var(--blue-50); border: 1px solid rgba(46,111,214,0.18); padding: 6px 14px; border-radius: 999px; margin-bottom: 24px; }
+#cov-ma h1 { font-weight: 600; font-size: 46px; line-height: 1.1; margin: 0 0 20px; color: var(--navy-900); letter-spacing: -0.02em; max-width: 760px; margin-left: auto; margin-right: auto; }
+#cov-ma .hero-sub { font-size: 17px; color: var(--ink-2); max-width: 640px; margin: 0 auto; line-height: 1.6; }
+#cov-ma section { margin-top: 80px; }
+#cov-ma .section-head { text-align: center; margin-bottom: 36px; }
+#cov-ma .section-eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue-500); margin-bottom: 12px; }
+#cov-ma .section-title { font-size: 32px; font-weight: 600; color: var(--navy-900); margin: 0 0 14px; letter-spacing: -0.02em; }
+#cov-ma .section-sub { font-size: 15px; color: var(--ink-2); max-width: 620px; margin: 0 auto; line-height: 1.6; }
+#cov-ma .gap-band { background: var(--navy-900); border-radius: 20px; padding: 48px 48px; color: #fff; box-shadow: var(--shadow-lg); }
+#cov-ma .gap-band .section-eyebrow { color: #6FA2EC; }
+#cov-ma .gap-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+#cov-ma .gap-copy h2 { font-size: 28px; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 16px; line-height: 1.15; }
+#cov-ma .gap-copy p { font-size: 15px; line-height: 1.65; color: rgba(255,255,255,0.78); margin: 0 0 14px; }
+#cov-ma .gap-copy p:last-child { margin-bottom: 0; }
+#cov-ma .gap-copy strong { color: #fff; font-weight: 600; }
+#cov-ma .flow-rail { display: flex; flex-direction: column; gap: 0; }
+#cov-ma .flow-node { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 16px 18px; display: flex; align-items: center; gap: 14px; }
+#cov-ma .flow-node .fn-step { flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%; background: var(--blue-500); color: #fff; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
+#cov-ma .flow-node .fn-text { font-size: 13.5px; line-height: 1.4; }
+#cov-ma .flow-node .fn-text b { font-weight: 600; color: #fff; }
+#cov-ma .flow-node .fn-text span { color: rgba(255,255,255,0.6); display: block; font-size: 12px; margin-top: 2px; }
+#cov-ma .flow-arrow { width: 1px; height: 16px; background: rgba(255,255,255,0.25); margin: 6px auto; }
+#cov-ma .flow-node.highlight { background: rgba(46,111,214,0.18); border-color: rgba(46,111,214,0.45); }
+#cov-ma .cap-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+#cov-ma .cap-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 28px 26px; box-shadow: var(--shadow-sm); transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease; }
+#cov-ma .cap-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: var(--line-strong); }
+#cov-ma .cap-icon { width: 40px; height: 40px; border-radius: 11px; background: var(--blue-50); color: var(--blue-500); display: inline-flex; align-items: center; justify-content: center; margin-bottom: 16px; }
+#cov-ma .cap-icon svg { display: block; }
+#cov-ma .cap-card .ch3 { font-size: 17px; font-weight: 600; color: var(--navy-900); margin: 0 0 8px; letter-spacing: -0.01em; }
+#cov-ma .cap-card p { font-size: 13.5px; color: var(--ink-2); line-height: 1.6; margin: 0; }
+#cov-ma .cap-card ul { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+#cov-ma .cap-card li { font-size: 13px; color: var(--ink-2); line-height: 1.45; padding-left: 22px; position: relative; }
+#cov-ma .cap-card li::before { content: ''; position: absolute; left: 4px; top: 6px; width: 6px; height: 6px; border-radius: 50%; background: var(--blue-500); }
+#cov-ma .persona-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+#cov-ma .persona-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 28px 24px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+#cov-ma .persona-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+#cov-ma .persona-tag { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue-500); background: var(--blue-50); padding: 5px 10px; border-radius: 4px; align-self: flex-start; margin-bottom: 16px; }
+#cov-ma .persona-card .ch3 { font-size: 18px; font-weight: 600; color: var(--navy-900); margin: 0 0 10px; letter-spacing: -0.01em; }
+#cov-ma .persona-card p { font-size: 13.5px; color: var(--ink-2); line-height: 1.6; margin: 0; }
+#cov-ma .preview-block { display: flex; flex-direction: column; gap: 26px; max-width: 1040px; margin: 0 auto 72px; }
+#cov-ma .preview-block:last-child { margin-bottom: 0; }
+#cov-ma .preview-copy { order: 1; max-width: 880px; }
+#cov-ma .preview-fig { order: 2; }
+#cov-ma .preview-copy .preview-eyebrow { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--blue-500); margin-bottom: 14px; }
+#cov-ma .preview-copy .ch3 { font-size: 26px; font-weight: 600; color: var(--navy-900); letter-spacing: -0.02em; line-height: 1.18; margin: 0 0 14px; }
+#cov-ma .preview-copy > p { font-size: 15px; color: var(--ink-2); line-height: 1.6; margin: 0 0 20px; max-width: 720px; }
+#cov-ma .preview-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: row; flex-wrap: wrap; gap: 12px 28px; }
+#cov-ma .preview-list li { flex: 1 1 250px; display: flex; align-items: flex-start; gap: 12px; font-size: 14px; color: var(--ink); line-height: 1.45; }
+#cov-ma .preview-list .pl-icon { flex: 0 0 auto; width: 24px; height: 24px; border-radius: 7px; background: var(--blue-50); color: var(--blue-500); display: inline-flex; align-items: center; justify-content: center; margin-top: 1px; }
+#cov-ma .preview-list .pl-icon svg { display: block; }
+#cov-ma .preview-fig { border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow-md); background: #fff; line-height: 0; }
+@media (max-width: 900px) {#cov-ma .preview-block { grid-template-columns: 1fr; gap: 28px; margin-bottom: 48px; }
+#cov-ma .preview-block .preview-copy { order: 1; }
+#cov-ma .preview-block .preview-fig { order: 2; }
+#cov-ma .preview-copy .ch3 { font-size: 22px; }
+
+  }
+#cov-ma .vision { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 48px; box-shadow: var(--shadow-sm); }
+#cov-ma .vision .section-head { margin-bottom: 28px; }
+#cov-ma .layer-stack { display: flex; flex-direction: column; gap: 10px; max-width: 760px; margin: 0 auto; }
+#cov-ma .layer { border-radius: 12px; padding: 18px 22px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+#cov-ma .layer-label { font-size: 14px; font-weight: 600; letter-spacing: -0.01em; }
+#cov-ma .layer-desc { font-size: 12.5px; line-height: 1.4; text-align: right; }
+#cov-ma .layer.lms { background: var(--blue-50); border: 1px solid rgba(46,111,214,0.18); color: var(--navy-700); }
+#cov-ma .layer.lms .layer-desc { color: var(--ink-3); }
+#cov-ma .layer.cov { background: var(--navy-900); border: 1px solid var(--navy-900); color: #fff; box-shadow: var(--shadow-md); }
+#cov-ma .layer.cov .layer-desc { color: rgba(255,255,255,0.72); }
+#cov-ma .layer-divider { text-align: center; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); padding: 4px 0; }
+#cov-ma .one-liner { margin: 32px auto 0; max-width: 640px; text-align: center; font-size: 16px; line-height: 1.6; color: var(--ink); }
+#cov-ma .one-liner b { color: var(--navy-900); font-weight: 600; }
+#cov-ma .faq-list { display: flex; flex-direction: column; gap: 12px; max-width: 760px; margin: 0 auto; }
+#cov-ma .faq-item { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+#cov-ma .faq-item:hover { border-color: var(--line-strong); box-shadow: var(--shadow-sm); }
+#cov-ma .faq-item.open { border-color: var(--blue-500); box-shadow: 0 4px 24px rgba(46,111,214,0.08); }
+#cov-ma .faq-question { width: 100%; background: transparent; border: none; padding: 20px 22px; font-family: inherit; font-size: 16px; font-weight: 500; color: var(--navy-900); text-align: left; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; letter-spacing: -0.01em; transition: color 0.15s ease; }
+#cov-ma .faq-question:hover { color: var(--blue-500); }
+#cov-ma .faq-item.open .faq-question { color: var(--blue-500); padding-bottom: 12px; }
+#cov-ma .faq-icon { flex: 0 0 auto; width: 28px; height: 28px; border-radius: 50%; background: var(--blue-50); color: var(--blue-500); display: flex; align-items: center; justify-content: center; transition: transform 0.35s cubic-bezier(0.4,0,0.2,1), background 0.2s ease, color 0.2s ease; }
+#cov-ma .faq-icon svg { display: block; }
+#cov-ma .faq-item.open .faq-icon { transform: rotate(135deg); background: var(--blue-500); color: #fff; }
+#cov-ma .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.35s cubic-bezier(0.4,0,0.2,1); }
+#cov-ma .faq-item.open .faq-answer { max-height: 500px; }
+#cov-ma .faq-answer-inner { padding: 0 22px 22px; font-size: 14.5px; color: var(--ink-2); line-height: 1.65; }
+#cov-ma .faq-answer-inner p { margin: 0 0 12px; }
+#cov-ma .faq-answer-inner p:last-child { margin-bottom: 0; }
+#cov-ma .faq-answer-inner strong { color: var(--ink); font-weight: 600; }
+#cov-ma .cta { text-align: center; background: var(--navy-900); border-radius: 20px; padding: 56px 40px; box-shadow: var(--shadow-lg); }
+#cov-ma .cta .cta-h2 { font-size: 30px; font-weight: 600; color: #fff; letter-spacing: -0.02em; margin: 0 0 14px; }
+#cov-ma .cta p { font-size: 15px; color: rgba(255,255,255,0.78); max-width: 520px; margin: 0 auto 28px; line-height: 1.6; }
+#cov-ma .cta-btn { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; color: var(--navy-900); background: #fff; text-decoration: none; padding: 14px 26px; border-radius: 999px; transition: transform 0.15s ease, box-shadow 0.15s ease; }
+#cov-ma .cta-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(0,0,0,0.25); }
+#cov-ma .cta-btn svg { display: block; }
+#cov-ma .foot { margin-top: 40px; text-align: center; font-size: 12px; color: var(--ink-3); letter-spacing: 0.02em; }
+#cov-ma .foot-logo { aspect-ratio: 600 / 95; height: 26px; width: auto; display: inline-block; opacity: 0.55; background: var(--logo) center / contain no-repeat; }
+@media (max-width: 900px) {#cov-ma .page { padding: 44px 22px 64px; }
+#cov-ma h1 { font-size: 34px; }
+#cov-ma .gap-grid { grid-template-columns: 1fr; gap: 28px; }
+#cov-ma .cap-grid { grid-template-columns: 1fr; }
+#cov-ma .persona-grid { grid-template-columns: 1fr; }
+#cov-ma .section-title { font-size: 26px; }
+#cov-ma .gap-band, #cov-ma .vision, #cov-ma .cta { padding: 32px 26px; }
+
+  }
+@media (max-width: 700px) {#cov-ma .page { padding: 32px 16px 48px; }
+#cov-ma h1 { font-size: 28px; }
+#cov-ma .logo { height: 24px; margin-bottom: 32px; }
+#cov-ma .hero-sub { font-size: 15px; }
+#cov-ma .layer { flex-direction: column; align-items: flex-start; gap: 6px; }
+#cov-ma .layer-desc { text-align: left; }
+
+  }
+
+</style>
+</head>
+<body>
+<div id="cov-ma">
+<div class="page">
+
+  <section class="intro" style="margin-top:0;">
+    <div class="logo" role="img" aria-label="Covalent"></div>
+    <span class="eyebrow-pill">New in Covalent</span>
+    <h1>My Actions 2.0</h1>
+    <p class="hero-sub">The training actions your Roles make you responsible for, in one place you can act from. See what matters to you, complete it without leaving the page, clear many at once, and, if you lead a team, see exactly where training is stalled.</p>
+  </section>
+
+  <section style="margin-top:64px;">
+    <div class="gap-band">
+      <div class="gap-grid">
+        <div class="gap-copy">
+          <div class="section-eyebrow">Why this matters</div>
+          <h2>Training stalls at the hand-offs</h2>
+          <p>On the shop floor, production is the job. Trainees, trainers, and supervisors all have training actions to keep up, and they want to clear them fast and get back to work. When those actions are hard to find or slow to complete, they slip, and so does everyone's training.</p>
+          <p>Covalent already routes every action to the right person. Each workflow action is mapped to a Role, and it lands in that person's My Actions table.</p>
+          <p><strong>The routing was right. Acting on it was the hard part,</strong> and that is what 2.0 fixes.</p>
+        </div>
+        <div class="flow-rail">
+          <div class="flow-node">
+            <span class="fn-step">1</span>
+            <span class="fn-text"><b>See what's yours</b><span>Saved Views scope the table to your slice</span></span>
+          </div>
+          <div class="flow-arrow"></div>
+          <div class="flow-node">
+            <span class="fn-step">2</span>
+            <span class="fn-text"><b>Act from the table</b><span>Quick Actions complete it without leaving the page</span></span>
+          </div>
+          <div class="flow-arrow"></div>
+          <div class="flow-node">
+            <span class="fn-step">3</span>
+            <span class="fn-text"><b>Clear many at once</b><span>Bulk Actions apply one action to a selection</span></span>
+          </div>
+          <div class="flow-arrow"></div>
+          <div class="flow-node">
+            <span class="fn-step">4</span>
+            <span class="fn-text"><b>Unblock the team</b><span>Outstanding Actions shows leaders where it is stuck</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <div class="section-eyebrow">What's new</div>
+      <h2 class="section-title">Rebuilt to see, act, and unblock</h2>
+      <p class="section-sub">The Role-based routing stays the same. The experience around it is rebuilt to show what's relevant, let you act fast, and give leaders a team view.</p>
+    </div>
+    <div class="cap-grid">
+
+      <div class="cap-card">
+        <span class="cap-icon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3.5 5H16.5M5.5 10H14.5M8 15H12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        <div class="ch3">Saved Views</div>
+        <p>Filter the table to what's relevant to you, by location, zone, shift, department, or supervisor, and save it as a named view you return to in one click.</p>
+        <ul>
+          <li>Scope the list to your shift, area, or team</li>
+          <li>Switch between as many named views as you need</li>
+          <li>Star one as your default</li>
+        </ul>
+      </div>
+
+      <div class="cap-card">
+        <span class="cap-icon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M11 2L4 11H9L8 18L16 8H10.5L11 2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+        <div class="ch3">Quick Actions</div>
+        <p>Common actions happen right on the card. Sign off, claim primary trainer, start a renewal, or jump into an evaluation, without opening the record.</p>
+        <ul>
+          <li>Quick Sign-Off with a date</li>
+          <li>Claim Primary Trainer from the table</li>
+          <li>Start Renewal or Go To Evaluation</li>
+        </ul>
+      </div>
+
+      <div class="cap-card">
+        <span class="cap-icon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="3" y="4" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="3" y="11" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/><path d="M11 6H17M11 13H17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M4.5 6L5.3 6.8L6.8 5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.5 13L5.3 13.8L6.8 12" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <div class="ch3">Bulk Actions</div>
+        <p>When several items need the same action, select them, set the date once, review each one, and confirm in a single pass.</p>
+        <ul>
+          <li>Apply one action across a selection</li>
+          <li>Set the sign-off date once</li>
+          <li>Review every item before confirming</li>
+        </ul>
+      </div>
+
+      <div class="cap-card">
+        <span class="cap-icon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="7" cy="6.5" r="2.4" stroke="currentColor" stroke-width="1.5"/><path d="M3 15.5C3 12.7 4.8 11 7 11C9.2 11 11 12.7 11 15.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M13.5 8.5L15 10L17.5 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <div class="ch3">Outstanding Actions</div>
+        <p>A new native table for admins and supervisors, under Analyze, showing outstanding actions across the team.</p>
+        <ul>
+          <li>See what's waiting and for how long</li>
+          <li>Which Role must act, and who holds it</li>
+          <li>Spot gaps where no one can act</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <div class="section-eyebrow">Product preview</div>
+      <h2 class="section-title">A look at what your team will use</h2>
+      <p class="section-sub">Simplified views of the rebuilt My Actions table and the new team-level view.</p>
+    </div>
+
+    <div class="preview-block">
+      <div class="preview-fig">
+        <svg viewBox="0 0 760 410" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="My Actions 2.0 table preview" style="font-family:'Inter',-apple-system,sans-serif;display:block;width:100%;height:auto;"><rect width="760" height="410" fill="#ffffff"/><text x="24" y="36" fill="#0A1A33" font-size="16" font-weight="700">My Actions (28)</text><rect x="662" y="18" width="74" height="26" rx="6" fill="#ffffff" stroke="#E3E8EF"/><path d="M676 27 h10 M678 31 h6 M680 35 h2" stroke="#6B7689" stroke-width="1.4" stroke-linecap="round"/><text x="693" y="35" fill="#0A1A33" font-size="11">Filters</text><rect x="24" y="58" width="130" height="26" rx="6" fill="#ffffff" stroke="#C9D2E0"/><text x="89" y="75" fill="#0A1A33" font-size="10" font-weight="600" text-anchor="middle">BULK SIGN-OFFS</text><text x="470" y="75" fill="#6B7689" font-size="10.5">Newest first</text><rect x="560" y="58" width="176" height="26" rx="6" fill="#ffffff" stroke="#E3E8EF"/><circle cx="578" cy="71" r="4" fill="none" stroke="#9aa3b2" stroke-width="1.4"/><line x1="581" y1="74" x2="584" y2="77" stroke="#9aa3b2" stroke-width="1.4" stroke-linecap="round"/><text x="592" y="75" fill="#9aa3b2" font-size="10.5">Search actions...</text><rect x="20" y="98" width="720" height="54" rx="10" fill="#F7FAFF" stroke="#2E6FD6"/><rect x="34" y="118" width="14" height="14" rx="3" fill="#2E6FD6"/><path d="M37.5 125 l2.5 2.5 l4.5 -5" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="64" cy="125" r="6" fill="#2E6FD6"/><text x="80" y="120" font-size="11.5"><tspan fill="#0A1A33" font-weight="700">Tony Alvarez</tspan><tspan fill="#6B7689">  Diffuser Sub-Assembly OJT</tspan></text><rect x="340" y="115" width="54" height="18" rx="4" fill="#EAF1FC"/><text x="367.0" y="128" fill="#2E6FD6" font-size="9.5" font-weight="600" text-anchor="middle">Assigned</text><text x="80" y="138" fill="#6B7689" font-size="10">Initial Sign-Off Required</text><text x="726" y="120" fill="#6B7689" font-size="9.5" text-anchor="end">Supervisor · Apr 7</text><text x="726" y="138" fill="#2E6FD6" font-size="9.5" font-weight="600" text-anchor="end">QUICK SIGN OFF  ·  VIEW OBJECTIVE</text><rect x="20" y="160" width="720" height="54" rx="10" fill="#ffffff" stroke="#E3E8EF"/><rect x="34" y="180" width="14" height="14" rx="3" fill="#ffffff" stroke="#C9D2E0"/><circle cx="64" cy="187" r="6" fill="#F5A623"/><text x="80" y="182" font-size="11.5"><tspan fill="#0A1A33" font-weight="700">Hannah Wells</tspan><tspan fill="#6B7689">  Precision Measurement</tspan></text><rect x="340" y="177" width="66" height="18" rx="4" fill="#FCF3E0"/><text x="373.0" y="190" fill="#B7791F" font-size="9.5" font-weight="600" text-anchor="middle">In Progress</text><text x="80" y="200" fill="#6B7689" font-size="10">Evaluation Reset Required</text><text x="726" y="182" fill="#6B7689" font-size="9.5" text-anchor="end">Supervisor · Apr 7</text><text x="726" y="200" fill="#2E6FD6" font-size="9.5" font-weight="600" text-anchor="end">RESET EVALUATION  ·  VIEW OBJECTIVE</text><rect x="20" y="222" width="720" height="54" rx="10" fill="#ffffff" stroke="#E3E8EF"/><rect x="34" y="242" width="14" height="14" rx="3" fill="#ffffff" stroke="#C9D2E0"/><circle cx="64" cy="249" r="6" fill="#F5A623"/><text x="80" y="244" font-size="11.5"><tspan fill="#0A1A33" font-weight="700">Sarah Kim</tspan><tspan fill="#6B7689">  Hydraulic Press Op</tspan></text><rect x="340" y="239" width="66" height="18" rx="4" fill="#FCF3E0"/><text x="373.0" y="252" fill="#B7791F" font-size="9.5" font-weight="600" text-anchor="middle">In Progress</text><text x="80" y="262" fill="#6B7689" font-size="10">Training Task Required</text><text x="726" y="244" fill="#6B7689" font-size="9.5" text-anchor="end">Trainer · Apr 5</text><text x="726" y="262" fill="#2E6FD6" font-size="9.5" font-weight="600" text-anchor="end">CLAIM PRIMARY TRAINER  ·  VIEW OBJECTIVE</text><rect x="20" y="284" width="720" height="54" rx="10" fill="#F7FAFF" stroke="#2E6FD6"/><rect x="34" y="304" width="14" height="14" rx="3" fill="#2E6FD6"/><path d="M37.5 311 l2.5 2.5 l4.5 -5" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="64" cy="311" r="6" fill="#2E6FD6"/><text x="80" y="306" font-size="11.5"><tspan fill="#0A1A33" font-weight="700">Marcus Chen</tspan><tspan fill="#6B7689">  Precision Measurement</tspan></text><rect x="340" y="301" width="66" height="18" rx="4" fill="#FCF3E0"/><text x="373.0" y="314" fill="#B7791F" font-size="9.5" font-weight="600" text-anchor="middle">In Progress</text><text x="80" y="324" fill="#6B7689" font-size="10">Training Sign-Off Required</text><text x="726" y="306" fill="#6B7689" font-size="9.5" text-anchor="end">Supervisor · Apr 5</text><text x="726" y="324" fill="#2E6FD6" font-size="9.5" font-weight="600" text-anchor="end">QUICK SIGN OFF  ·  VIEW OBJECTIVE</text><rect x="20" y="352" width="720" height="40" rx="8" fill="#0A1A33"/><text x="38" y="376" fill="#ffffff" font-size="11" font-weight="600">2 selected</text><text x="516" y="376" fill="#cdd6e6" font-size="10" text-anchor="end">Sign-off date  04/11/2026</text><rect x="628" y="360" width="100" height="24" rx="6" fill="#2E6FD6"/><text x="678" y="376" fill="#ffffff" font-size="10" font-weight="600" text-anchor="middle">CONFIRM</text></svg>
+      </div>
+      <div class="preview-copy">
+        <span class="preview-eyebrow">My Actions 2.0</span>
+        <div class="ch3">A card for every action, with the context to decide</div>
+        <p>The dense row layout is gone. Each action is a card carrying the trainee, the objective and its status, the action needed, the trainer, and the Role required, with the action right on the card.</p>
+        <ul class="preview-list">
+          <li><span class="pl-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.5L5 9L9.5 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Sort, search, and filter the list</span></li>
+          <li><span class="pl-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.5L5 9L9.5 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Act right from the card, no trip to the record</span></li>
+          <li><span class="pl-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.5L5 9L9.5 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Share a link to your view or download it</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="preview-block reverse">
+      <div class="preview-fig">
+        <svg viewBox="0 0 760 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Outstanding Actions team table preview" style="font-family:'Inter',-apple-system,sans-serif;display:block;width:100%;height:auto;"><rect width="760" height="390" fill="#ffffff"/><text x="24" y="34" fill="#0A1A33" font-size="16" font-weight="700">Outstanding Actions (243)</text><rect x="600" y="16" width="66" height="24" rx="6" fill="#ffffff" stroke="#E3E8EF"/><text x="633" y="32" fill="#0A1A33" font-size="10.5" text-anchor="middle">Filters</text><rect x="674" y="16" width="62" height="24" rx="6" fill="#ffffff" stroke="#E3E8EF"/><path d="M698 22 v8 M695 27 l3 3 l3 -3 M693 34 h10" stroke="#6B7689" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="712" y="32" fill="#0A1A33" font-size="10.5">CSV</text><rect x="24" y="52" width="712" height="32" rx="8" fill="#ffffff" stroke="#E3E8EF"/><circle cx="45" cy="68" r="5" fill="none" stroke="#9aa3b2" stroke-width="1.5"/><line x1="49" y1="72" x2="52" y2="75" stroke="#9aa3b2" stroke-width="1.5" stroke-linecap="round"/><text x="60" y="72" fill="#9aa3b2" font-size="11.5">Search by Objective or Employee Name</text><text x="24" y="110" fill="#6B7689" font-size="9.5" font-weight="700" letter-spacing="0.6">EMPLOYEE (TRAINEE)</text><text x="200" y="110" fill="#6B7689" font-size="9.5" font-weight="700" letter-spacing="0.6">OBJECTIVE</text><text x="372" y="110" fill="#6B7689" font-size="9.5" font-weight="700" letter-spacing="0.6">ACTION TYPE</text><text x="476" y="110" fill="#6B7689" font-size="9.5" font-weight="700" letter-spacing="0.6">ROLE REQUIRED</text><text x="586" y="110" fill="#6B7689" font-size="9.5" font-weight="700" letter-spacing="0.6">DAYS SINCE</text><text x="656" y="110" fill="#6B7689" font-size="9.5" font-weight="700" letter-spacing="0.6">USERS</text><line x1="24" y1="120" x2="736" y2="120" stroke="#E3E8EF" stroke-width="1"/><text x="24" y="160" fill="#0A1A33" font-size="11" font-weight="600">Erica Montgomery</text><text x="200" y="160" fill="#3D4A60" font-size="10.5">Diffuser Sub-Assembly OJT</text><rect x="372" y="147" width="84" height="18" rx="4" fill="#EAF1FC"/><text x="414.0" y="160" fill="#2E6FD6" font-size="9.5" font-weight="600" text-anchor="middle">Initial Sign off</text><text x="476" y="160" fill="#6B7689" font-size="10">Trainee, Supervisor</text><text x="586" y="160" fill="#6B7689" font-size="10">4 days</text><text x="656" y="160" fill="#2E6FD6" font-size="10" font-weight="600">View Users</text><line x1="24" y1="178" x2="736" y2="178" stroke="#EEF1F6" stroke-width="1"/><text x="24" y="204" fill="#0A1A33" font-size="11" font-weight="600">Carlos Mendez</text><text x="200" y="204" fill="#3D4A60" font-size="10.5">Welding Basics 101</text><rect x="372" y="191" width="58" height="18" rx="4" fill="#FCF3E0"/><text x="401.0" y="204" fill="#B7791F" font-size="9.5" font-weight="600" text-anchor="middle">Training</text><text x="476" y="204" fill="#6B7689" font-size="10">Trainer</text><text x="586" y="204" fill="#6B7689" font-size="10">4 days</text><text x="656" y="204" fill="#2E6FD6" font-size="10" font-weight="600">View Users</text><line x1="24" y1="222" x2="736" y2="222" stroke="#EEF1F6" stroke-width="1"/><text x="24" y="248" fill="#0A1A33" font-size="11" font-weight="600">Emilia Torres</text><text x="200" y="248" fill="#3D4A60" font-size="10.5">Hydraulic Press Operation</text><rect x="372" y="235" width="70" height="18" rx="4" fill="#F3ECFB"/><text x="407.0" y="248" fill="#7C4DBC" font-size="9.5" font-weight="600" text-anchor="middle">Evaluation</text><text x="476" y="248" fill="#6B7689" font-size="10">Trainee</text><text x="586" y="248" fill="#6B7689" font-size="10">4 days</text><text x="656" y="248" fill="#2E6FD6" font-size="10" font-weight="600">View Users</text><line x1="24" y1="266" x2="736" y2="266" stroke="#EEF1F6" stroke-width="1"/><text x="24" y="292" fill="#0A1A33" font-size="11" font-weight="600">Carlos Mendez</text><text x="200" y="292" fill="#3D4A60" font-size="10.5">Diffuser Sub-Assembly OJT</text><rect x="372" y="279" width="84" height="18" rx="4" fill="#E7F6EF"/><text x="414.0" y="292" fill="#1D9E75" font-size="9.5" font-weight="600" text-anchor="middle">Final Sign Off</text><text x="476" y="292" fill="#6B7689" font-size="10">Trainer</text><text x="586" y="292" fill="#6B7689" font-size="10">4 days</text><text x="656" y="292" fill="#2E6FD6" font-size="10" font-weight="600">View Users</text><line x1="24" y1="310" x2="736" y2="310" stroke="#EEF1F6" stroke-width="1"/><text x="24" y="336" fill="#0A1A33" font-size="11" font-weight="600">Thomas George</text><text x="200" y="336" fill="#3D4A60" font-size="10.5">Welding Basic 201</text><rect x="372" y="323" width="58" height="18" rx="4" fill="#FCF3E0"/><text x="401.0" y="336" fill="#B7791F" font-size="9.5" font-weight="600" text-anchor="middle">Training</text><text x="476" y="336" fill="#6B7689" font-size="10">Trainee</text><text x="586" y="336" fill="#6B7689" font-size="10">4 days</text><text x="656" y="336" fill="#2E6FD6" font-size="10" font-weight="600">View Users</text></svg>
+      </div>
+      <div class="preview-copy">
+        <span class="preview-eyebrow">Outstanding Actions</span>
+        <div class="ch3">The team view leaders were missing</div>
+        <p>Admins and supervisors get a native table of outstanding actions across the team. It answers, at a glance, what's outstanding, which Role must act, and who holds it.</p>
+        <ul class="preview-list">
+          <li><span class="pl-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.5L5 9L9.5 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>See how long each action has waited</span></li>
+          <li><span class="pl-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.5L5 9L9.5 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Drill into the people who hold the Role</span></li>
+          <li><span class="pl-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.5L5 9L9.5 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Surface gaps where no one can act</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <div class="section-eyebrow">Why it matters</div>
+      <h2 class="section-title">Curate, complete, unblock</h2>
+      <p class="section-sub">Three jobs that keep training records moving without pulling people off the floor.</p>
+    </div>
+    <div class="persona-grid">
+
+      <div class="persona-card">
+        <span class="persona-tag">Curate</span>
+        <div class="ch3">See what matters to you</div>
+        <p>Covalent routes each action to the Role that must act. Saved Views scope the list to your shift, area, or team, and the card layout puts the context to prioritize right in front of you.</p>
+      </div>
+
+      <div class="persona-card">
+        <span class="persona-tag">Complete</span>
+        <div class="ch3">Finish actions fast</div>
+        <p>Quick Actions let you sign off, claim primary trainer, or start a renewal from the card. Bulk Actions clear many at once. An objective moves only as fast as its slowest sign-off, so faster actions mean trainees qualify sooner.</p>
+      </div>
+
+      <div class="persona-card">
+        <span class="persona-tag">Unblock</span>
+        <div class="ch3">Show leaders where it's stuck</div>
+        <p>The Outstanding Actions table gives supervisors and admins the team view: which actions are waiting, how long, which Role must act, and who holds it, so they can follow up with the right person.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <div class="section-eyebrow">FAQ</div>
+      <h2 class="section-title">Frequently asked questions</h2>
+    </div>
+    <div class="faq-list">
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          How is My Actions 2.0 different from before?
+          <span class="faq-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 2V10M2 6H10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">
+          <p>The Role-based routing is the same. What's rebuilt is the experience around it: Saved Views to see only what's relevant, a card layout with the context to prioritize, Quick and Bulk Actions to act fast, and a new team-level view for admins and supervisors.</p>
+        </div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          How does an action reach the right person?
+          <span class="faq-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 2V10M2 6H10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">
+          <p>Every workflow action is mapped to a Role. When an objective's workflow reaches a step that needs an action, Covalent surfaces it to the people who hold that Role, and it lands in their My Actions table.</p>
+        </div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          What can I do without leaving the table?
+          <span class="faq-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 2V10M2 6H10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">
+          <p>Quick Actions cover the common ones: Quick Sign-Off with a date, Claim Primary Trainer, Start Renewal, and Go To Evaluation. For the same action across many items, Bulk Actions let you set the date once and confirm in a single pass.</p>
+        </div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          Who can see the Outstanding Actions table?
+          <span class="faq-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 2V10M2 6H10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">
+          <p>Admins and supervisors. It lives under Analyze and shows outstanding actions across the team, with drill-down to the people who hold each Role, along with their location, shift, and supervisor.</p>
+        </div></div>
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <div class="cta">
+      <div class="cta-h2">Questions, or ready to enable it?</div>
+      <p>If you have questions or need help enabling permission based features, please reach out to your account manager or <a href="mailto:support@covalentnetworks.com" style="color:#fff;font-weight:600;border-bottom:1px solid rgba(255,255,255,0.4);text-decoration:none;">support@covalentnetworks.com</a>.</p>
+    </div>
+  </section>
+
+  <div class="foot"><div class="foot-logo" role="img" aria-label="Covalent"></div></div>
+
+</div>
+
+<script>
+  document.querySelectorAll('.faq-question').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      const isOpen = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+  });
+</script>
+
+</div>
+</body>
+</html>
